@@ -1,0 +1,3088 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Індонезійська легко — Belajar Bahasa Indonesia</title>
+  <meta name="description" content="Односторінковий сайт для вивчення індонезійської: словник, картки зі SRS, вікторина, вимова, граматика та тренажери." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0b0b10; --muted:#a1a1aa; --text:#f6f7fb; --card:#12121a; --card-2:#151525;
+            --accent:#e11d48; --accent-2:#fb7185; --ok:#10b981; --warn:#f59e0b; --bad:#ef4444; --ring:#1f2937;
+            --shadow:0 10px 30px rgba(0,0,0,.35); --radius:16px; }
+    [data-theme="light"] { --bg:#f8fafc; --text:#0b0b10; --muted:#495057; --card:#fff; --card-2:#fff; --ring:#e5e7eb; --shadow:0 8px 24px rgba(2,6,23,.08); }
+    *{box-sizing:border-box} html,body{height:100%} body{margin:0;background:radial-gradient(1200px 600px at 10% -10%, rgba(225,29,72,.12), transparent 60%),radial-gradient(1000px 500px at 120% 10%, rgba(251,113,133,.10), transparent 60%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";line-height:1.55}
+    header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(1.2) blur(8px);background:color-mix(in srgb, var(--bg) 85%, transparent);border-bottom:1px solid var(--ring)}
+    .wrap{max-width:1100px;margin:0 auto;padding:18px 18px}
+    .brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.2px}
+    .brand .logo{width:28px;height:28px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:var(--shadow)}
+    .brand small{display:block;font-weight:600;color:var(--muted)}
+    nav{display:flex;flex-wrap:wrap;gap:8px}
+    .nav-btn{appearance:none;border:1px solid var(--ring);background:var(--card);color:var(--text);border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer;transition:transform .05s,border-color .2s,background .2s}
+    .nav-btn[aria-current="page"]{border-color:color-mix(in srgb, var(--accent) 60%, var(--ring));background:color-mix(in srgb, var(--card) 85%, var(--accent) 15%)}
+    .nav-btn:hover{transform:translateY(-1px)}
+    .bar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px}
+    .actions{display:flex;gap:8px;align-items:center}
+    .icon-btn{border:1px solid var(--ring);background:var(--card);color:var(--text);border-radius:12px;padding:8px 10px;cursor:pointer}
+    .icon-btn svg{width:20px;height:20px}
+    main{max-width:1100px;margin:24px auto;padding:0 18px 60px}
+    .hero{display:grid;gap:14px;margin:12px 0 22px}
+    .hero h1{font-size:clamp(22px,3vw,36px);line-height:1.15;margin:0}
+    .hero p{color:var(--muted);margin:0}
+    .grid{display:grid;gap:16px}
+    @media (min-width:880px){.grid{grid-template-columns:280px 1fr}}
+    .side{display:grid;gap:14px;align-content:start}
+    .card{background:var(--card);border:1px solid var(--ring);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+    .card h3{margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+    .tag{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,var(--card-2));border:1px solid var(--ring);font-weight:600}
+    .selects{display:grid;gap:10px}
+    .selects label{font-weight:600;font-size:14px}
+    .pill{padding:10px 12px;border-radius:12px;border:1px solid var(--ring);background:var(--card-2)}
+    .search{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}
+    input[type=text],input[type=number],input[type=file],textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--ring);background:var(--card);color:var(--text)}
+    .btn{appearance:none;border:1px solid var(--ring);background:linear-gradient(180deg,color-mix(in srgb,var(--card) 92%,var(--accent) 8%),var(--card));color:var(--text);border-radius:12px;padding:12px 14px;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
+    .btn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 55%,var(--card) 45%),color-mix(in srgb,var(--accent) 35%,var(--card) 65%));border-color:color-mix(in srgb,var(--accent) 60%,var(--ring))}
+    .btn.ghost{background:var(--card)}
+    .list{display:grid;gap:8px}
+    .row{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;border:1px solid var(--ring);background:var(--card-2);padding:10px 12px;border-radius:12px}
+    .row strong{font-size:16px}
+    .row .muted{color:var(--muted);font-size:14px}
+    .flex{display:flex;gap:8px;align-items:center}
+    .center{text-align:center}
+    .spacer{height:4px}
+    .stat{display:grid;grid-template-columns:1fr auto;align-items:center}
+    .badge{border:1px solid var(--ring);padding:6px 8px;border-radius:10px;font-size:12px;color:var(--muted);background:var(--card-2)}
+    .flashcard{display:grid;gap:14px;padding:16px;border:2px dashed color-mix(in srgb,var(--accent) 35%,var(--ring));border-radius:16px;background:color-mix(in srgb,var(--card) 90%,var(--accent) 10%)}
+    .flashcard h2{margin:0;font-size:clamp(24px,4vw,36px)}
+    .progress{height:10px;background:var(--ring);border-radius:999px;overflow:hidden}
+    .progress>b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+    .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--card-2);padding:2px 6px;border-radius:6px;border:1px solid var(--ring)}
+    footer{color:var(--muted);border-top:1px solid var(--ring);margin-top:40px}
+    footer .wrap{padding:30px 18px}
+    .hidden{display:none!important}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar" role="navigation" aria-label="Головна навігація">
+      <div class="brand" title="Belajar.id">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 7c0-1.1.9-2 2-2h14a2 2 0 012 2v1a3 3 0 01-3 3H8a3 3 0 01-3-3V7z" fill="white"/>
+            <path d="M3 12a2 2 0 012-2h14a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5z" fill="#e11d48"/>
+          </svg>
+        </div>
+        <div>
+          <div>Індонезійська легко</div>
+          <small>Belajar Bahasa Indonesia</small>
+        </div>
+      </div>
+      <div class="actions">
+        <nav id="topNav"></nav>
+        <button id="themeBtn" class="icon-btn" aria-label="Перемкнути тему (Світла/Темна)">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.64 13A9 9 0 1111 2.36 7 7 0 0021.64 13z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Легкий старт з індонезійською 🇮🇩</h1>
+      <p>Словник, інтерактивні картки із повторенням (SRS), вікторина, вимова, граматика й тренажери числівників — все в одній сторінці. Ваш прогрес зберігається локально.</p>
+      <div class="stat">
+        <div class="flex"><span class="tag" title="Картки, заплановані до повторення сьогодні"><strong id="dueCount">0</strong> карток до повторення сьогодні</span></div>
+        <div class="flex" style="gap:6px"><span class="badge">Натисніть <span class="kbd">G</span> щоб перейти до Вікторини</span> <span class="badge"><span class="kbd">F</span> — Картки</span> <span class="badge"><span class="kbd">/</span> — Пошук</span></div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <aside class="side">
+        <div class="card">
+          <h3>Розділи</h3>
+          <div id="sideNav" class="selects"></div>
+        </div>
+        <div class="card">
+          <h3>Параметри набору</h3>
+          <div id="topicChecks" class="selects" role="group" aria-label="Оберіть теми для навчання"></div>
+          <button class="btn" id="selectAllBtn">Вибрати всі</button>
+        </div>
+        <div class="card">
+          <h3>Імпорт/Експорт</h3>
+          <div class="selects">
+            <button class="btn ghost" id="exportBtn">Експортувати прогрес</button>
+            <label class="pill">Імпорт JSON <input type="file" id="importFile" accept="application/json" /></label>
+            <button class="btn" id="resetBtn" style="border-color: rgba(239,68,68,.6);">Скинути все</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="content">
+        <div id="view-dict" class="card view">
+          <div class="flex" style="justify-content: space-between; align-items: end; gap: 12px">
+            <div>
+              <h2 style="margin:0 0 6px">Словник</h2>
+              <p class="muted" style="margin:0">Пошук по всіх темах. Натискайте ▶️, щоб прослухати індонезійську вимову (TTS).</p>
+            </div>
+            <div class="flex" style="gap:8px;align-items:center">
+              <span class="badge" id="vocabCount">0 слів</span>
+              <span class="badge">Всього карток: <b id="totalCards">0</b></span>
+            </div>
+          </div>
+          <div class="spacer"></div>
+          <div class="search">
+            <input id="searchInput" type="text" placeholder="Пошук українською або індонезійською…" aria-label="Пошук" />
+            <select id="filterTopic" aria-label="Фільтр за темою"></select>
+            <button class="btn" id="clearSearch">Скинути</button>
+          </div>
+          <div class="spacer"></div>
+          <div id="dictList" class="list" aria-live="polite"></div>
+        </div>
+
+        <div id="view-cards" class="card view hidden">
+          <div class="flex" style="justify-content: space-between; align-items: end; gap: 12px">
+            <div>
+              <h2 style="margin:0 0 6px">Картки з інтервальним повторенням</h2>
+              <p class="muted" style="margin:0">Повторюйте заплановані картки або тренуйте нові. Ваші повторення та дати зберігаються локально.</p>
+            </div>
+            <div class="flex" style="gap: 6px">
+              <span class="badge">Сьогодні: <b id="dueNow">0</b></span>
+              <span class="badge">Усього: <b id="totalCards2">0</b></span>
+            </div>
+          </div>
+          <div class="spacer"></div>
+          <div id="cardBox" class="flashcard">
+            <div class="center">
+              <h2 id="cardFront">Натисніть «Старт», щоб почати</h2>
+              <p id="cardBack" class="muted" style="margin:.3rem 0 0"></p>
+            </div>
+            <div class="flex center" style="justify-content:center">
+              <button class="btn primary" id="startDue">Старт: заплановані</button>
+              <button class="btn" id="startNew">Тренувати нові</button>
+              <button class="btn ghost" id="speakCard" title="Прослухати індонезійською">▶️</button>
+            </div>
+            <div class="flex" style="justify-content:center; gap:8px">
+              <button class="btn" id="showAnswer" disabled>Показати відповідь</button>
+              <button class="btn" id="againBtn" disabled>Складно</button>
+              <button class="btn" id="easyBtn" disabled>Легко</button>
+            </div>
+            <div class="progress" aria-label="Прогрес сесії"><b id="cardProg" style="width:0%"></b></div>
+          </div>
+        </div>
+
+        <div id="view-quiz" class="card view hidden">
+          <div class="flex" style="justify-content: space-between; align-items: end; gap: 12px">
+            <div>
+              <h2 style="margin:0 0 6px">Вікторина</h2>
+              <p class="muted" style="margin:0">Обирайте правильний переклад. 10 запитань зі змішаних тем або обраних у боковій панелі.</p>
+            </div>
+            <span class="badge" id="quizMeta">—</span>
+          </div>
+          <div class="spacer"></div>
+          <div id="quizBox" class="flashcard">
+            <div class="center">
+              <h2 id="quizQ">Почнемо?</h2>
+              <div id="quizOptions" class="selects" style="max-width: 680px; margin: 0 auto"></div>
+            </div>
+            <div class="flex center" style="justify-content:center">
+              <button class="btn primary" id="startQuiz">Старт вікторини</button>
+              <button class="btn ghost" id="speakQuiz" title="Прослухати індонезійською">▶️</button>
+            </div>
+            <div class="progress" aria-label="Прогрес вікторини"><b id="quizProg" style="width:0%"></b></div>
+          </div>
+        </div>
+
+        <div id="view-pron" class="card view hidden">
+          <h2 style="margin:0 0 6px">Вимова коротко</h2>
+          <p class="muted">Натискайте слова, щоб прослухати.</p>
+          <div class="list">
+            <div class="row"><div><strong>Голосні</strong><div class="muted">a /a/, i /i/, u /u/, o /o/, e /e/ або /ə/.</div></div><button class="icon-btn" onclick="say('a i u e o')">▶️</button></div>
+            <div class="row"><div><strong>Діфтонги</strong><div class="muted">ai, au, oi — читаються як два звуки.</div></div><button class="icon-btn" onclick="say('santai, harimau, amboi')">▶️</button></div>
+            <div class="row"><div><strong>Приголосні</strong><div class="muted">c = [ч], j = [дж], ng = [ŋ], ny = [ɲ].</div></div><button class="icon-btn" onclick="say('cinta, jalan, tangan, nyanyi')">▶️</button></div>
+          </div>
+        </div>
+
+        <div id="view-gram" class="card view hidden">
+          <h2 style="margin:0 0 6px">Граматика в 60 секундах</h2>
+          <ul>
+            <li><b>SVO</b>: <em>Saya makan nasi</em> — «Я їм рис».</li>
+            <li><b>Часи</b>: маркери <em>sudah</em>, <em>belum</em>, <em>sedang</em>, <em>akan</em>.</li>
+            <li><b>Множина</b>: редуплікація (<em>orang-orang</em>); повага — <em>para</em>.</li>
+            <li><b>Заперечення</b>: <em>tidak</em> / <em>bukan</em>.</li>
+            <li><b>Займенники</b>: <em>saya</em>, <em>kamu</em>, <em>Anda</em>, <em>dia</em>, <em>kita</em>, <em>kami</em>.</li>
+            <li><b>Префікси</b>: <em>ber-</em>, <em>meN-</em>, <em>di-</em>, <em>ter-</em>.</li>
+          </ul>
+        </div>
+
+        <div id="view-numbers" class="card view hidden">
+          <div class="flex" style="justify-content: space-between; align-items: end; gap: 12px">
+            <div><h2 style="margin:0 0 6px">Тренажер числівників</h2>
+              <p class="muted" style="margin:0">Введіть індонезійською: <em>21 → dua puluh satu</em>.</p></div>
+            <span class="badge">Діапазон 0–9999</span>
+          </div>
+          <div class="spacer"></div>
+          <div class="selects" style="max-width:600px">
+            <label>Число <input type="number" id="numTarget" min="0" max="9999" value="21" /></label>
+            <label>Ваша відповідь (індонезійською) <input type="text" id="numInput" placeholder="dua puluh satu" /></label>
+            <div class="flex">
+              <button class="btn primary" id="numCheck">Перевірити</button>
+              <button class="btn ghost" id="numNew">Нове число</button>
+              <button class="btn" id="numSpeak">▶️ Озвучити</button>
+            </div>
+            <p id="numFeedback" class="muted"></p>
+          </div>
+        </div>
+
+        <div id="view-help" class="card view hidden">
+          <h2 style="margin:0 0 6px">Як працює сайт</h2>
+          <ul>
+            <li><b>Словник</b>: шукайте та слухайте слова. ⭐ — додати у вибране.</li>
+            <li><b>Картки</b>: «Старт: заплановані» та «Тренувати нові». Прогрес локально.</li>
+            <li><b>Вікторина</b>: 10 випадкових запитань із вибраних тем.</li>
+            <li><b>Дані</b>: імпорт/експорт JSON у боковій панелі.</li>
+            <li><b>Гарячі клавіші</b>: <span class="kbd">/</span> пошук, <span class="kbd">F</span> картки, <span class="kbd">G</span> вікторина, <span class="kbd">T</span> тема.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <footer><div class="wrap">Повний набір базової лексики для подорожей і щоденного спілкування. Практикуйте щодня малими порціями.</div></footer>
+  </main>
+
+  <script>
+    // ======= ДАНІ СЛОВНИКА =======
+    const DATA = {
+  "topics": [
+    {
+      "id": "basics",
+      "name": "Базові фрази",
+      "items": [
+        [
+          "Halo",
+          "Привіт"
+        ],
+        [
+          "Selamat datang",
+          "Ласкаво просимо"
+        ],
+        [
+          "Selamat pagi",
+          "Доброго ранку"
+        ],
+        [
+          "Selamat siang",
+          "Добрий день"
+        ],
+        [
+          "Selamat sore",
+          "Добрий вечір (до заходу)"
+        ],
+        [
+          "Selamat malam",
+          "Доброї ночі / Вітаю ввечері"
+        ],
+        [
+          "Apa kabar?",
+          "Як справи?"
+        ],
+        [
+          "Bagaimana kabarmu?",
+          "Як ти? (неформально)"
+        ],
+        [
+          "Baik-baik saja",
+          "Все гаразд"
+        ],
+        [
+          "Terima kasih",
+          "Дякую"
+        ],
+        [
+          "Terima kasih banyak",
+          "Велике дякую"
+        ],
+        [
+          "Sama-sama",
+          "Будь ласка (у відповідь)"
+        ],
+        [
+          "Silakan",
+          "Прошу (будь ласка)"
+        ],
+        [
+          "Tolong",
+          "Будь ласка (прохання)"
+        ],
+        [
+          "Maaf",
+          "Вибачте"
+        ],
+        [
+          "Permisi",
+          "Перепрошую (дозвольте пройти)"
+        ],
+        [
+          "Tidak apa-apa",
+          "Все добре / Нічого страшного"
+        ],
+        [
+          "Ya",
+          "Так"
+        ],
+        [
+          "Tidak",
+          "Ні"
+        ],
+        [
+          "Mungkin",
+          "Можливо"
+        ],
+        [
+          "Boleh?",
+          "Можна?"
+        ],
+        [
+          "Nama saya …",
+          "Мене звати …"
+        ],
+        [
+          "Senang bertemu denganmu",
+          "Приємно познайомитися"
+        ],
+        [
+          "Dari mana kamu?",
+          "Звідки ти?"
+        ],
+        [
+          "Saya dari Ukraina",
+          "Я з України"
+        ],
+        [
+          "Berapa harganya?",
+          "Скільки коштує?"
+        ],
+        [
+          "Bisa lebih murah?",
+          "Можна дешевше?"
+        ],
+        [
+          "Di mana …?",
+          "Де …?"
+        ],
+        [
+          "Di mana toilet?",
+          "Де туалет?"
+        ],
+        [
+          "Tolong bantu saya",
+          "Будь ласка, допоможіть"
+        ],
+        [
+          "Saya tidak mengerti",
+          "Я не розумію"
+        ],
+        [
+          "Bisa lebih pelan?",
+          "Можна повільніше?"
+        ],
+        [
+          "Ulangi, tolong",
+          "Повторіть, будь ласка"
+        ],
+        [
+          "Apa artinya …?",
+          "Що означає …?"
+        ],
+        [
+          "Jam berapa?",
+          "Котра година?"
+        ],
+        [
+          "Selamat!",
+          "Вітаю! / Молодець!"
+        ],
+        [
+          "Semoga berhasil",
+          "Удачі!"
+        ],
+        [
+          "Hati-hati",
+          "Обережно"
+        ],
+        [
+          "Sampai jumpa",
+          "До зустрічі"
+        ],
+        [
+          "Sampai nanti",
+          "До скорого"
+        ],
+        [
+          "Selamat ulang tahun",
+          "З днем народження"
+        ],
+        [
+          "Tolong catat",
+          "Будь ласка, запишіть"
+        ],
+        [
+          "Tolong ulang",
+          "Будь ласка, повторіть"
+        ]
+      ]
+    },
+    {
+      "id": "numbers",
+      "name": "Числа & лічба",
+      "items": [
+        [
+          "nol",
+          "нуль"
+        ],
+        [
+          "satu",
+          "один"
+        ],
+        [
+          "dua",
+          "два"
+        ],
+        [
+          "tiga",
+          "три"
+        ],
+        [
+          "empat",
+          "чотири"
+        ],
+        [
+          "lima",
+          "пʼять"
+        ],
+        [
+          "enam",
+          "шість"
+        ],
+        [
+          "tujuh",
+          "сім"
+        ],
+        [
+          "delapan",
+          "вісім"
+        ],
+        [
+          "sembilan",
+          "девʼять"
+        ],
+        [
+          "sepuluh",
+          "десять"
+        ],
+        [
+          "sebelas",
+          "одинадцять"
+        ],
+        [
+          "dua belas",
+          "дванадцять"
+        ],
+        [
+          "tiga belas",
+          "тринадцять"
+        ],
+        [
+          "dua puluh",
+          "двадцять"
+        ],
+        [
+          "tiga puluh",
+          "тридцять"
+        ],
+        [
+          "empat puluh",
+          "сорок"
+        ],
+        [
+          "lima puluh",
+          "п’ятдесят"
+        ],
+        [
+          "seratus",
+          "сто"
+        ],
+        [
+          "seribu",
+          "тисяча"
+        ],
+        [
+          "setengah",
+          "половина"
+        ],
+        [
+          "kurang",
+          "мінус / без (у часі)"
+        ],
+        [
+          "lebih",
+          "більше / понад"
+        ]
+      ]
+    },
+    {
+      "id": "colors",
+      "name": "Кольори",
+      "items": [
+        [
+          "merah",
+          "червоний"
+        ],
+        [
+          "biru",
+          "синій"
+        ],
+        [
+          "hijau",
+          "зелений"
+        ],
+        [
+          "kuning",
+          "жовтий"
+        ],
+        [
+          "hitam",
+          "чорний"
+        ],
+        [
+          "putih",
+          "білий"
+        ],
+        [
+          "ungu",
+          "фіолетовий"
+        ],
+        [
+          "cokelat",
+          "коричневий"
+        ],
+        [
+          "abu-abu",
+          "сірий"
+        ],
+        [
+          "oranye",
+          "помаранчевий"
+        ],
+        [
+          "merah muda",
+          "рожевий"
+        ]
+      ]
+    },
+    {
+      "id": "days",
+      "name": "Дні тижня",
+      "items": [
+        [
+          "Senin",
+          "Понеділок"
+        ],
+        [
+          "Selasa",
+          "Вівторок"
+        ],
+        [
+          "Rabu",
+          "Середа"
+        ],
+        [
+          "Kamis",
+          "Четвер"
+        ],
+        [
+          "Jumat",
+          "Пʼятниця"
+        ],
+        [
+          "Sabtu",
+          "Субота"
+        ],
+        [
+          "Minggu",
+          "Неділя"
+        ]
+      ]
+    },
+    {
+      "id": "months",
+      "name": "Місяці",
+      "items": [
+        [
+          "Januari",
+          "Січень"
+        ],
+        [
+          "Februari",
+          "Лютий"
+        ],
+        [
+          "Maret",
+          "Березень"
+        ],
+        [
+          "April",
+          "Квітень"
+        ],
+        [
+          "Mei",
+          "Травень"
+        ],
+        [
+          "Juni",
+          "Червень"
+        ],
+        [
+          "Juli",
+          "Липень"
+        ],
+        [
+          "Agustus",
+          "Серпень"
+        ],
+        [
+          "September",
+          "Вересень"
+        ],
+        [
+          "Oktober",
+          "Жовтень"
+        ],
+        [
+          "November",
+          "Листопад"
+        ],
+        [
+          "Desember",
+          "Грудень"
+        ]
+      ]
+    },
+    {
+      "id": "time",
+      "name": "Час & дати",
+      "items": [
+        [
+          "sekarang",
+          "зараз"
+        ],
+        [
+          "nanti",
+          "пізніше"
+        ],
+        [
+          "tadi",
+          "щойно / нещодавно"
+        ],
+        [
+          "kemarin",
+          "вчора"
+        ],
+        [
+          "besok",
+          "завтра"
+        ],
+        [
+          "lusa",
+          "післязавтра"
+        ],
+        [
+          "kemarin lusa",
+          "позавчора"
+        ],
+        [
+          "minggu depan",
+          "наступного тижня"
+        ],
+        [
+          "bulan lalu",
+          "минулий місяць"
+        ],
+        [
+          "hari ini",
+          "сьогодні"
+        ],
+        [
+          "minggu",
+          "тиждень"
+        ],
+        [
+          "bulan",
+          "місяць"
+        ],
+        [
+          "tahun",
+          "рік"
+        ],
+        [
+          "pagi",
+          "ранок"
+        ],
+        [
+          "siang",
+          "день (полудень)"
+        ],
+        [
+          "sore",
+          "вечір (до заходу)"
+        ],
+        [
+          "malam",
+          "ніч"
+        ],
+        [
+          "kapan?",
+          "коли?"
+        ],
+        [
+          "pukul / jam",
+          "година (час)"
+        ]
+      ]
+    },
+    {
+      "id": "food",
+      "name": "Їжа & напої",
+      "items": [
+        [
+          "nasi",
+          "рис"
+        ],
+        [
+          "nasi goreng",
+          "смажений рис"
+        ],
+        [
+          "mie / mi",
+          "локшина"
+        ],
+        [
+          "mie goreng",
+          "смажена локшина"
+        ],
+        [
+          "bakso",
+          "фрикадельки баксо"
+        ],
+        [
+          "soto",
+          "суп сото"
+        ],
+        [
+          "rendang",
+          "ренданг (яловичина)"
+        ],
+        [
+          "gudeg",
+          "гудег (джекфрут)"
+        ],
+        [
+          "ayam",
+          "курка"
+        ],
+        [
+          "ikan",
+          "риба"
+        ],
+        [
+          "udang",
+          "креветки"
+        ],
+        [
+          "daging sapi",
+          "яловичина"
+        ],
+        [
+          "kambing",
+          "баранина/коза"
+        ],
+        [
+          "babi",
+          "свинина"
+        ],
+        [
+          "telur",
+          "яйце"
+        ],
+        [
+          "roti",
+          "хліб"
+        ],
+        [
+          "keju",
+          "сир"
+        ],
+        [
+          "mentega",
+          "масло"
+        ],
+        [
+          "sayur",
+          "овочі"
+        ],
+        [
+          "buah",
+          "фрукти"
+        ],
+        [
+          "tempe",
+          "темпе"
+        ],
+        [
+          "tahu",
+          "тофу"
+        ],
+        [
+          "sambal",
+          "чилі-паста самбал"
+        ],
+        [
+          "kacang",
+          "горіхи / арахіс"
+        ],
+        [
+          "garam",
+          "сіль"
+        ],
+        [
+          "gula",
+          "цукор"
+        ],
+        [
+          "saus",
+          "соус"
+        ],
+        [
+          "tanpa bawang",
+          "без цибулі"
+        ],
+        [
+          "pedas",
+          "гострий"
+        ],
+        [
+          "tidak pedas",
+          "не гострий"
+        ],
+        [
+          "enak",
+          "смачний"
+        ],
+        [
+          "air",
+          "вода"
+        ],
+        [
+          "air mineral",
+          "мінеральна вода"
+        ],
+        [
+          "es",
+          "лід"
+        ],
+        [
+          "kopi",
+          "кава"
+        ],
+        [
+          "teh",
+          "чай"
+        ],
+        [
+          "susu",
+          "молоко"
+        ],
+        [
+          "jus",
+          "сік"
+        ],
+        [
+          "sarapan",
+          "сніданок"
+        ],
+        [
+          "makan siang",
+          "обід"
+        ],
+        [
+          "makan malam",
+          "вечеря"
+        ],
+        [
+          "restoran",
+          "ресторан"
+        ],
+        [
+          "menu",
+          "меню"
+        ],
+        [
+          "tanpa gula",
+          "без цукру"
+        ],
+        [
+          "tanpa pedas",
+          "без гострого"
+        ]
+      ]
+    },
+    {
+      "id": "verbs",
+      "name": "Дієслова",
+      "items": [
+        [
+          "makan",
+          "їсти"
+        ],
+        [
+          "minum",
+          "пити"
+        ],
+        [
+          "pergi",
+          "йти / їхати"
+        ],
+        [
+          "datang",
+          "приходити"
+        ],
+        [
+          "lihat / melihat",
+          "бачити"
+        ],
+        [
+          "dengar / mendengar",
+          "чути"
+        ],
+        [
+          "bicara / berbicara",
+          "говорити"
+        ],
+        [
+          "bertanya",
+          "питати"
+        ],
+        [
+          "jawab / menjawab",
+          "відповідати"
+        ],
+        [
+          "suka / menyukai",
+          "подобатися"
+        ],
+        [
+          "punya / memiliki",
+          "мати / володіти"
+        ],
+        [
+          "belajar",
+          "вчитися"
+        ],
+        [
+          "mengajar",
+          "викладати"
+        ],
+        [
+          "bekerja",
+          "працювати"
+        ],
+        [
+          "istirahat",
+          "відпочивати"
+        ],
+        [
+          "tidur",
+          "спати"
+        ],
+        [
+          "bangun",
+          "прокидатися / вставати"
+        ],
+        [
+          "berjalan",
+          "йти пішки"
+        ],
+        [
+          "berlari",
+          "бігти"
+        ],
+        [
+          "membeli",
+          "купувати"
+        ],
+        [
+          "menjual",
+          "продавати"
+        ],
+        [
+          "mencari",
+          "шукати"
+        ],
+        [
+          "menemukan",
+          "знаходити"
+        ],
+        [
+          "membuka",
+          "відкривати"
+        ],
+        [
+          "menutup",
+          "закривати"
+        ],
+        [
+          "menunggu",
+          "чекати"
+        ],
+        [
+          "mengerti",
+          "розуміти"
+        ],
+        [
+          "bisa",
+          "могти / вміти"
+        ],
+        [
+          "harus",
+          "повинен / треба"
+        ],
+        [
+          "perlu",
+          "потребувати"
+        ],
+        [
+          "membawa",
+          "нести / приносити"
+        ],
+        [
+          "mengambil",
+          "брати / забирати"
+        ],
+        [
+          "meminjam",
+          "позичати (брати)"
+        ],
+        [
+          "meminjamkan",
+          "позичати (давати)"
+        ],
+        [
+          "mengembalikan",
+          "повертати"
+        ],
+        [
+          "memakai",
+          "використовувати / носити"
+        ],
+        [
+          "meletakkan",
+          "класти / розміщувати"
+        ],
+        [
+          "menyewa",
+          "орендувати"
+        ],
+        [
+          "mengendarai",
+          "кермувати (двоколісним)"
+        ],
+        [
+          "mengemudi",
+          "водити (авто)"
+        ],
+        [
+          "memotret",
+          "фотографувати"
+        ],
+        [
+          "mengirim",
+          "надсилати"
+        ],
+        [
+          "menerima",
+          "отримувати"
+        ],
+        [
+          "memesan",
+          "замовляти"
+        ],
+        [
+          "membatalkan",
+          "скасовувати"
+        ],
+        [
+          "mencoba",
+          "пробувати"
+        ],
+        [
+          "berpikir",
+          "думати"
+        ],
+        [
+          "percaya",
+          "вірити"
+        ]
+      ]
+    },
+    {
+      "id": "phrases",
+      "name": "Фрази для мандрів",
+      "items": [
+        [
+          "Di mana toilet?",
+          "Де туалет?"
+        ],
+        [
+          "Apakah kamu bisa berbahasa Inggris?",
+          "Ти говориш англійською?"
+        ],
+        [
+          "Tolong panggil taksi",
+          "Будь ласка, викличте таксі"
+        ],
+        [
+          "Saya alergi kacang",
+          "У мене алергія на горіхи"
+        ],
+        [
+          "Saya butuh air",
+          "Мені потрібна вода"
+        ],
+        [
+          "Tolong pesan untuk saya",
+          "Будь ласка, замовте для мене"
+        ],
+        [
+          "Berapa orang?",
+          "Скільки людей?"
+        ],
+        [
+          "Berapa lama?",
+          "Як довго?"
+        ],
+        [
+          "Bisa bantu saya?",
+          "Чи можете допомогти мені?"
+        ],
+        [
+          "Tolong ambil foto",
+          "Будь ласка, сфотографуйте"
+        ],
+        [
+          "Saya tersesat",
+          "Я загубився/лася"
+        ],
+        [
+          "Bisakah saya bayar dengan kartu?",
+          "Можна оплатити карткою?"
+        ],
+        [
+          "Tolong tanpa es",
+          "Будь ласка, без льоду"
+        ],
+        [
+          "Tolong tanpa pedas",
+          "Будь ласка, не гостре"
+        ],
+        [
+          "Ada rekomendasi?",
+          "Є рекомендації?"
+        ],
+        [
+          "Boleh saya duduk di sini?",
+          "Чи можна сісти тут?"
+        ],
+        [
+          "Jam berapa buka/tutup?",
+          "О котрій відкрито/закрито?"
+        ],
+        [
+          "Berapa jaraknya?",
+          "Яка відстань?"
+        ],
+        [
+          "Tolong panggil polisi",
+          "Будь ласка, викличте поліцію"
+        ],
+        [
+          "Tolong panggil ambulans",
+          "Будь ласка, викличте швидку"
+        ]
+      ]
+    },
+    {
+      "id": "transport",
+      "name": "Транспорт & напрямки",
+      "items": [
+        [
+          "kereta api",
+          "потяг"
+        ],
+        [
+          "KRL / kereta komuter",
+          "приміська електричка"
+        ],
+        [
+          "MRT / metro",
+          "метро"
+        ],
+        [
+          "LRT",
+          "легке метро"
+        ],
+        [
+          "stasiun",
+          "станція"
+        ],
+        [
+          "bus",
+          "автобус"
+        ],
+        [
+          "angkot",
+          "маршрутка (мікроавтобус)"
+        ],
+        [
+          "halte",
+          "зупинка"
+        ],
+        [
+          "taksi",
+          "таксі"
+        ],
+        [
+          "ojek",
+          "мото-таксі"
+        ],
+        [
+          "ojek online",
+          "замовний мототаксі (додаток)"
+        ],
+        [
+          "bandara",
+          "аеропорт"
+        ],
+        [
+          "pesawat",
+          "літак"
+        ],
+        [
+          "kapal",
+          "корабель/пором"
+        ],
+        [
+          "pelabuhan",
+          "порт"
+        ],
+        [
+          "jalan",
+          "дорога / вулиця"
+        ],
+        [
+          "lurus",
+          "прямо"
+        ],
+        [
+          "belok kiri",
+          "поверніть ліворуч"
+        ],
+        [
+          "belok kanan",
+          "поверніть праворуч"
+        ],
+        [
+          "berhenti di sini",
+          "зупиніться тут"
+        ],
+        [
+          "berapa ongkosnya?",
+          "скільки коштує (проїзд)?"
+        ],
+        [
+          "macet",
+          "затори"
+        ],
+        [
+          "bensin",
+          "бензин"
+        ],
+        [
+          "parkir",
+          "парковка"
+        ]
+      ]
+    },
+    {
+      "id": "hotel",
+      "name": "Готель & проживання",
+      "items": [
+        [
+          "kamar",
+          "кімната"
+        ],
+        [
+          "reservasi",
+          "бронювання"
+        ],
+        [
+          "check-in",
+          "реєстрація заїзду"
+        ],
+        [
+          "check-out",
+          "виїзд"
+        ],
+        [
+          "deposit",
+          "депозит"
+        ],
+        [
+          "kunci",
+          "ключ"
+        ],
+        [
+          "resepsionis",
+          "рецепція"
+        ],
+        [
+          "handuk",
+          "рушник"
+        ],
+        [
+          "air panas",
+          "гаряча вода"
+        ],
+        [
+          "AC (pendingin udara)",
+          "кондиціонер"
+        ],
+        [
+          "Wi-Fi",
+          "вай-фай"
+        ],
+        [
+          "pemandangan",
+          "вид (з вікна)"
+        ],
+        [
+          "brankas",
+          "сейф"
+        ],
+        [
+          "laundry",
+          "прання / пральня"
+        ],
+        [
+          "sarapan termasuk?",
+          "сніданок включено?"
+        ],
+        [
+          "kasur tambahan",
+          "додаткове ліжко"
+        ],
+        [
+          "satu malam",
+          "одна ніч"
+        ],
+        [
+          "dua malam",
+          "дві ночі"
+        ]
+      ]
+    },
+    {
+      "id": "shopping",
+      "name": "Покупки",
+      "items": [
+        [
+          "toko",
+          "магазин"
+        ],
+        [
+          "pasar",
+          "ринок"
+        ],
+        [
+          "pasar swalayan",
+          "супермаркет"
+        ],
+        [
+          "mal",
+          "торговий центр"
+        ],
+        [
+          "harga",
+          "ціна"
+        ],
+        [
+          "diskon",
+          "знижка"
+        ],
+        [
+          "mahal",
+          "дорого"
+        ],
+        [
+          "murah",
+          "дешево"
+        ],
+        [
+          "coba",
+          "приміряти / спробувати"
+        ],
+        [
+          "menawar",
+          "торгуватися"
+        ],
+        [
+          "tukar",
+          "обміняти"
+        ],
+        [
+          "kualitas",
+          "якість"
+        ],
+        [
+          "asli",
+          "оригінал"
+        ],
+        [
+          "palsu",
+          "підробка"
+        ],
+        [
+          "ukuran",
+          "розмір"
+        ],
+        [
+          "warna",
+          "колір"
+        ],
+        [
+          "kwitansi",
+          "квитанція"
+        ],
+        [
+          "nota",
+          "чек"
+        ],
+        [
+          "garansi",
+          "гарантія"
+        ],
+        [
+          "tunai",
+          "готівка"
+        ],
+        [
+          "kartu debit",
+          "дебетова картка"
+        ],
+        [
+          "kartu kredit",
+          "кредитна картка"
+        ],
+        [
+          "kembalian",
+          "решта (здача)"
+        ]
+      ]
+    },
+    {
+      "id": "health",
+      "name": "Здоровʼя",
+      "items": [
+        [
+          "sakit",
+          "хворий / боляче"
+        ],
+        [
+          "pusing",
+          "запаморочення / головний біль"
+        ],
+        [
+          "mual",
+          "нудота"
+        ],
+        [
+          "demam",
+          "лихоманка / температура"
+        ],
+        [
+          "batuk",
+          "кашель"
+        ],
+        [
+          "pilek",
+          "нежить"
+        ],
+        [
+          "dokter",
+          "лікар"
+        ],
+        [
+          "klinik",
+          "клініка"
+        ],
+        [
+          "rumah sakit",
+          "лікарня"
+        ],
+        [
+          "apotek",
+          "аптека"
+        ],
+        [
+          "resep",
+          "рецепт (медичний)"
+        ],
+        [
+          "obat",
+          "ліки"
+        ],
+        [
+          "vitamin",
+          "вітаміни"
+        ],
+        [
+          "perban",
+          "бинт / повʼязка"
+        ],
+        [
+          "luka",
+          "рана"
+        ],
+        [
+          "patah",
+          "перелом"
+        ],
+        [
+          "alergi",
+          "алергія"
+        ],
+        [
+          "ambulans",
+          "швидка допомога"
+        ],
+        [
+          "asuransi",
+          "страхування"
+        ]
+      ]
+    },
+    {
+      "id": "family",
+      "name": "Родина",
+      "items": [
+        [
+          "ibu",
+          "мама"
+        ],
+        [
+          "ayah",
+          "тато"
+        ],
+        [
+          "anak laki-laki",
+          "син"
+        ],
+        [
+          "anak perempuan",
+          "дочка"
+        ],
+        [
+          "suami",
+          "чоловік (чийсь)"
+        ],
+        [
+          "istri",
+          "дружина"
+        ],
+        [
+          "teman",
+          "друг/подруга"
+        ],
+        [
+          "keluarga",
+          "родина"
+        ],
+        [
+          "sepupu",
+          "двоюрідний брат/сестра"
+        ],
+        [
+          "paman",
+          "дядько"
+        ],
+        [
+          "bibi",
+          "тітка"
+        ],
+        [
+          "keponakan",
+          "племінник/племінниця"
+        ],
+        [
+          "saudara",
+          "рідня / брат/сестра (заг.)"
+        ],
+        [
+          "kakak",
+          "старший брат/сестра"
+        ],
+        [
+          "adik",
+          "молодший брат/сестра"
+        ],
+        [
+          "kakek",
+          "дідусь"
+        ],
+        [
+          "nenek",
+          "бабуся"
+        ],
+        [
+          "pacar",
+          "хлопець/дівчина (пара)"
+        ]
+      ]
+    },
+    {
+      "id": "weather",
+      "name": "Погода",
+      "items": [
+        [
+          "panas",
+          "спекотно"
+        ],
+        [
+          "dingin",
+          "холодно"
+        ],
+        [
+          "hujan",
+          "дощ"
+        ],
+        [
+          "hujan deras",
+          "злива"
+        ],
+        [
+          "gerimis",
+          "мрячить"
+        ],
+        [
+          "berangin",
+          "вітряно"
+        ],
+        [
+          "mendung",
+          "похмуро"
+        ],
+        [
+          "cerah",
+          "ясно / сонячно"
+        ],
+        [
+          "petir",
+          "блискавка / грім"
+        ],
+        [
+          "badai",
+          "буря / гроза"
+        ],
+        [
+          "lembap",
+          "вологість / волого"
+        ],
+        [
+          "kering",
+          "сухо"
+        ],
+        [
+          "banjir",
+          "повінь"
+        ],
+        [
+          "suhu",
+          "температура"
+        ],
+        [
+          "pelangi",
+          "веселка"
+        ]
+      ]
+    },
+    {
+      "id": "tech",
+      "name": "Технології & звʼязок",
+      "items": [
+        [
+          "telepon",
+          "телефон"
+        ],
+        [
+          "baterai",
+          "батарея"
+        ],
+        [
+          "pengisi daya / charger",
+          "зарядний пристрій"
+        ],
+        [
+          "mode pesawat",
+          "авіарежим"
+        ],
+        [
+          "bluetooth",
+          "блютуз"
+        ],
+        [
+          "hotspot",
+          "хотспот"
+        ],
+        [
+          "kuota data",
+          "пакет інтернету / трафік"
+        ],
+        [
+          "internet",
+          "інтернет"
+        ],
+        [
+          "Wi‑Fi",
+          "вай‑фай"
+        ],
+        [
+          "sinyal",
+          "сигнал (мережа)"
+        ],
+        [
+          "aplikasi",
+          "додаток"
+        ],
+        [
+          "akun",
+          "акаунт / обліковий запис"
+        ],
+        [
+          "sandi / kata sandi",
+          "пароль"
+        ],
+        [
+          "unggah",
+          "завантажити (upload)"
+        ],
+        [
+          "unduh",
+          "скачати (download)"
+        ],
+        [
+          "pesan",
+          "повідомлення"
+        ],
+        [
+          "panggilan",
+          "дзвінок"
+        ],
+        [
+          "panggilan video",
+          "відеодзвінок"
+        ],
+        [
+          "foto",
+          "фото"
+        ],
+        [
+          "video",
+          "відео"
+        ]
+      ]
+    },
+    {
+      "id": "work",
+      "name": "Робота & навчання",
+      "items": [
+        [
+          "kantor",
+          "офіс"
+        ],
+        [
+          "rapat",
+          "зустріч / нарада"
+        ],
+        [
+          "jadwal",
+          "розклад"
+        ],
+        [
+          "tugas",
+          "завдання"
+        ],
+        [
+          "proyek",
+          "проєкт"
+        ],
+        [
+          "deadline",
+          "дедлайн"
+        ],
+        [
+          "gaji",
+          "зарплата"
+        ],
+        [
+          "cuti",
+          "відпустка"
+        ],
+        [
+          "magang",
+          "стажування"
+        ],
+        [
+          "kuliah",
+          "лекція / навчання у ВНЗ"
+        ],
+        [
+          "kampus",
+          "кампус"
+        ],
+        [
+          "sekolah",
+          "школа"
+        ],
+        [
+          "guru",
+          "вчитель"
+        ],
+        [
+          "murid / siswa",
+          "учень"
+        ],
+        [
+          "ujian",
+          "іспит"
+        ],
+        [
+          "nilai",
+          "оцінка"
+        ],
+        [
+          "beasiswa",
+          "стипендія"
+        ]
+      ]
+    },
+    {
+      "id": "home",
+      "name": "Побут & дім",
+      "items": [
+        [
+          "rumah",
+          "будинок"
+        ],
+        [
+          "apartemen",
+          "квартира"
+        ],
+        [
+          "dapur",
+          "кухня"
+        ],
+        [
+          "kamar mandi",
+          "ванна кімната"
+        ],
+        [
+          "kamar tidur",
+          "спальня"
+        ],
+        [
+          "ruang tamu",
+          "вітальня"
+        ],
+        [
+          "kulkas",
+          "холодильник"
+        ],
+        [
+          "kompor",
+          "плита"
+        ],
+        [
+          "microwave",
+          "мікрохвильовка"
+        ],
+        [
+          "meja",
+          "стіл"
+        ],
+        [
+          "kursi",
+          "стілець"
+        ],
+        [
+          "lemari",
+          "шафа"
+        ],
+        [
+          "cermin",
+          "дзеркало"
+        ],
+        [
+          "piring",
+          "тарілка"
+        ],
+        [
+          "gelas",
+          "склянка"
+        ],
+        [
+          "mangkuk",
+          "миска"
+        ],
+        [
+          "pisau",
+          "ніж"
+        ],
+        [
+          "garpu",
+          "виделка"
+        ],
+        [
+          "sendok",
+          "ложка"
+        ],
+        [
+          "sapu",
+          "віник"
+        ],
+        [
+          "pel",
+          "швабра"
+        ],
+        [
+          "detergen",
+          "пральний засіб"
+        ],
+        [
+          "sabun",
+          "мило"
+        ],
+        [
+          "sikat gigi",
+          "зубна щітка"
+        ],
+        [
+          "pasta gigi",
+          "зубна паста"
+        ]
+      ]
+    },
+    {
+      "id": "nature",
+      "name": "Природа",
+      "items": [
+        [
+          "pantai",
+          "пляж"
+        ],
+        [
+          "gunung",
+          "гора"
+        ],
+        [
+          "hutan",
+          "ліс"
+        ],
+        [
+          "air terjun",
+          "водоспад"
+        ],
+        [
+          "danau",
+          "озеро"
+        ],
+        [
+          "sungai",
+          "річка"
+        ],
+        [
+          "laut",
+          "море"
+        ],
+        [
+          "matahari",
+          "сонце"
+        ],
+        [
+          "bulan",
+          "місяць (небо)"
+        ],
+        [
+          "bintang",
+          "зірка"
+        ],
+        [
+          "hewan",
+          "тварина"
+        ],
+        [
+          "tumbuhan",
+          "рослина"
+        ],
+        [
+          "karang",
+          "кораловий риф"
+        ],
+        [
+          "pasir",
+          "пісок"
+        ],
+        [
+          "ombak",
+          "хвиля"
+        ]
+      ]
+    },
+    {
+      "id": "animals",
+      "name": "Тварини",
+      "items": [
+        [
+          "kucing",
+          "кіт"
+        ],
+        [
+          "anjing",
+          "пес"
+        ],
+        [
+          "burung",
+          "птах"
+        ],
+        [
+          "ikan",
+          "риба"
+        ],
+        [
+          "monyet",
+          "мавпа"
+        ],
+        [
+          "gajah",
+          "слон"
+        ],
+        [
+          "harimau",
+          "тигр"
+        ],
+        [
+          "kuda",
+          "кінь"
+        ],
+        [
+          "sapi",
+          "корова"
+        ],
+        [
+          "kambing",
+          "коза"
+        ],
+        [
+          "ayam",
+          "курка"
+        ],
+        [
+          "bebek",
+          "качка"
+        ],
+        [
+          "ular",
+          "змія"
+        ],
+        [
+          "kupu-kupu",
+          "метелик"
+        ],
+        [
+          "lumba-lumba",
+          "дельфін"
+        ]
+      ]
+    },
+    {
+      "id": "emotions",
+      "name": "Емоції & якості",
+      "items": [
+        [
+          "senang",
+          "радий / щасливий"
+        ],
+        [
+          "bahagia",
+          "щасливий (глибше)"
+        ],
+        [
+          "sedih",
+          "сумний"
+        ],
+        [
+          "marah",
+          "злий"
+        ],
+        [
+          "takut",
+          "наляканий"
+        ],
+        [
+          "lelah",
+          "втомлений"
+        ],
+        [
+          "lapar",
+          "голодний"
+        ],
+        [
+          "haus",
+          "спраглий"
+        ],
+        [
+          "sehat",
+          "здоровий"
+        ],
+        [
+          "sakit",
+          "хворий"
+        ],
+        [
+          "bosan",
+          "нудно / знуджений"
+        ],
+        [
+          "sibuk",
+          "зайнятий"
+        ],
+        [
+          "tenang",
+          "спокійний"
+        ],
+        [
+          "khawatir",
+          "хвилюється"
+        ],
+        [
+          "ramah",
+          "дружній"
+        ],
+        [
+          "kasar",
+          "грубий"
+        ],
+        [
+          "lucu",
+          "смішний / милий"
+        ],
+        [
+          "penting",
+          "важливий"
+        ],
+        [
+          "mudah",
+          "легкий"
+        ],
+        [
+          "sulit",
+          "важкий"
+        ]
+      ]
+    },
+    {
+      "id": "places",
+      "name": "Місця в місті",
+      "items": [
+        [
+          "taman",
+          "парк"
+        ],
+        [
+          "museum",
+          "музей"
+        ],
+        [
+          "perpustakaan",
+          "бібліотека"
+        ],
+        [
+          "kantor pos",
+          "пошта"
+        ],
+        [
+          "bank",
+          "банк"
+        ],
+        [
+          "ATM",
+          "банкомат"
+        ],
+        [
+          "pasar swalayan",
+          "супермаркет"
+        ],
+        [
+          "minimarket",
+          "мінімаркет"
+        ],
+        [
+          "mal",
+          "торговий центр"
+        ],
+        [
+          "apotek",
+          "аптека"
+        ],
+        [
+          "rumah makan",
+          "їдальня / кафе"
+        ],
+        [
+          "warung",
+          "варунг (невеликий заклад)"
+        ],
+        [
+          "kantor polisi",
+          "поліцейська дільниця"
+        ],
+        [
+          "rumah sakit",
+          "лікарня"
+        ],
+        [
+          "stasiun",
+          "станція"
+        ],
+        [
+          "terminal",
+          "автовокзал"
+        ],
+        [
+          "pelabuhan",
+          "порт"
+        ],
+        [
+          "bandara",
+          "аеропорт"
+        ],
+        [
+          "wisata",
+          "атракція / місце для відвідування"
+        ],
+        [
+          "kantor",
+          "офіс"
+        ]
+      ]
+    },
+    {
+      "id": "body",
+      "name": "Тіло",
+      "items": [
+        [
+          "kepala",
+          "голова"
+        ],
+        [
+          "rambut",
+          "волосся"
+        ],
+        [
+          "dahi",
+          "лоб"
+        ],
+        [
+          "mata",
+          "очі"
+        ],
+        [
+          "telinga",
+          "вуха"
+        ],
+        [
+          "hidung",
+          "ніс"
+        ],
+        [
+          "mulut",
+          "рот"
+        ],
+        [
+          "gigi",
+          "зуби"
+        ],
+        [
+          "bahu",
+          "плече"
+        ],
+        [
+          "punggung",
+          "спина"
+        ],
+        [
+          "dada",
+          "груди"
+        ],
+        [
+          "perut",
+          "живіт"
+        ],
+        [
+          "tangan",
+          "рука"
+        ],
+        [
+          "jari",
+          "палець"
+        ],
+        [
+          "kaki",
+          "нога"
+        ],
+        [
+          "lutut",
+          "коліно"
+        ],
+        [
+          "pergelangan tangan",
+          "запʼясток"
+        ],
+        [
+          "pergelangan kaki",
+          "щиколотка"
+        ],
+        [
+          "leher",
+          "шия"
+        ],
+        [
+          "pipi",
+          "щока"
+        ]
+      ]
+    },
+    {
+      "id": "jobs",
+      "name": "Професії",
+      "items": [
+        [
+          "dokter",
+          "лікар"
+        ],
+        [
+          "perawat",
+          "медсестра / медбрат"
+        ],
+        [
+          "guru",
+          "вчитель"
+        ],
+        [
+          "sopir",
+          "водій"
+        ],
+        [
+          "polisi",
+          "поліцейський"
+        ],
+        [
+          "petugas keamanan",
+          "охоронець"
+        ],
+        [
+          "koki",
+          "кухар"
+        ],
+        [
+          "pelayan",
+          "офіціант"
+        ],
+        [
+          "penjual",
+          "продавець"
+        ],
+        [
+          "kasir",
+          "касир"
+        ],
+        [
+          "teknisi",
+          "технік"
+        ],
+        [
+          "programmer",
+          "програміст"
+        ],
+        [
+          "desainer",
+          "дизайнер"
+        ],
+        [
+          "fotografer",
+          "фотограф"
+        ],
+        [
+          "pemandu wisata",
+          "туристичний гід"
+        ],
+        [
+          "pilot",
+          "пілот"
+        ],
+        [
+          "pramugari/pramugara",
+          "стюардеса/стюард"
+        ],
+        [
+          "petani",
+          "фермер"
+        ],
+        [
+          "nelayan",
+          "рибалка"
+        ],
+        [
+          "pengacara",
+          "адвокат"
+        ]
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "Фінанси",
+      "items": [
+        [
+          "uang",
+          "гроші"
+        ],
+        [
+          "biaya",
+          "вартість / витрати"
+        ],
+        [
+          "tagihan",
+          "рахунок (до сплати)"
+        ],
+        [
+          "pajak",
+          "податок"
+        ],
+        [
+          "transfer",
+          "переказ"
+        ],
+        [
+          "menarik tunai",
+          "зняти готівку"
+        ],
+        [
+          "menukar uang",
+          "обміняти гроші"
+        ],
+        [
+          "kurs",
+          "обмінний курс"
+        ],
+        [
+          "saldo",
+          "баланс"
+        ],
+        [
+          "limit",
+          "ліміт"
+        ],
+        [
+          "nota",
+          "чек / квитанція"
+        ],
+        [
+          "dompet",
+          "гаманець"
+        ],
+        [
+          "rekening",
+          "рахунок (банківський)"
+        ],
+        [
+          "kredit",
+          "кредит"
+        ],
+        [
+          "pinjaman",
+          "позика"
+        ]
+      ]
+    },
+    {
+      "id": "safety",
+      "name": "Безпека",
+      "items": [
+        [
+          "bahaya",
+          "небезпека"
+        ],
+        [
+          "darurat",
+          "надзвичайна ситуація"
+        ],
+        [
+          "tolong!",
+          "допоможіть!"
+        ],
+        [
+          "polisi",
+          "поліція"
+        ],
+        [
+          "pemadam kebakaran",
+          "пожежна служба"
+        ],
+        [
+          "kehilangan",
+          "втрата"
+        ],
+        [
+          "paspor",
+          "паспорт"
+        ],
+        [
+          "hilang",
+          "загубився/лася"
+        ],
+        [
+          "dicuri",
+          "вкрадено"
+        ],
+        [
+          "lapor",
+          "повідомити / подати заяву"
+        ],
+        [
+          "pertolongan pertama",
+          "перша допомога"
+        ],
+        [
+          "evakuasi",
+          "евакуація"
+        ],
+        [
+          "pintu darurat",
+          "аварійний вихід"
+        ],
+        [
+          "alarm",
+          "сигналізація"
+        ],
+        [
+          "helm",
+          "шолом"
+        ]
+      ]
+    },
+    {
+      "id": "social",
+      "name": "Соцмережі & онлайн",
+      "items": [
+        [
+          "komentar",
+          "коментар"
+        ],
+        [
+          "suka",
+          "лайк / подобається"
+        ],
+        [
+          "bagikan",
+          "поділитися"
+        ],
+        [
+          "ikuti",
+          "підписатися / слідкувати"
+        ],
+        [
+          "pengikut",
+          "підписники"
+        ],
+        [
+          "blokir",
+          "заблокувати"
+        ],
+        [
+          "kontak",
+          "контакт"
+        ],
+        [
+          "grup",
+          "група"
+        ],
+        [
+          "tautan",
+          "посилання"
+        ],
+        [
+          "profil",
+          "профіль"
+        ]
+      ]
+    },
+    {
+      "id": "connectors",
+      "name": "Звʼязки й частки",
+      "items": [
+        [
+          "dan",
+          "і"
+        ],
+        [
+          "atau",
+          "або"
+        ],
+        [
+          "tetapi",
+          "але"
+        ],
+        [
+          "karena",
+          "тому що"
+        ],
+        [
+          "jadi",
+          "отже / тому"
+        ],
+        [
+          "kalau / jika",
+          "якщо"
+        ],
+        [
+          "meskipun / walaupun",
+          "хоча / незважаючи на"
+        ],
+        [
+          "agar / supaya",
+          "щоб"
+        ],
+        [
+          "sehingga",
+          "так що / внаслідок чого"
+        ],
+        [
+          "kemudian",
+          "потім"
+        ],
+        [
+          "lalu",
+          "далі / потім"
+        ],
+        [
+          "namun",
+          "однак"
+        ],
+        [
+          "bahkan",
+          "навіть"
+        ]
+      ]
+    },
+    {
+      "id": "preps",
+      "name": "Прийменники",
+      "items": [
+        [
+          "di",
+          "у / в (місце)"
+        ],
+        [
+          "ke",
+          "до / у напрямку"
+        ],
+        [
+          "dari",
+          "від / з"
+        ],
+        [
+          "pada",
+          "на / при (час/місце)"
+        ],
+        [
+          "untuk",
+          "для / щоб"
+        ],
+        [
+          "dengan",
+          "з / разом з"
+        ],
+        [
+          "tanpa",
+          "без"
+        ],
+        [
+          "tentang",
+          "про / щодо"
+        ],
+        [
+          "antara",
+          "між"
+        ],
+        [
+          "selama",
+          "протягом"
+        ],
+        [
+          "sebelum",
+          "перед"
+        ],
+        [
+          "sesudah",
+          "після"
+        ],
+        [
+          "di atas",
+          "над / зверху"
+        ],
+        [
+          "di bawah",
+          "під / знизу"
+        ],
+        [
+          "di depan",
+          "попереду / перед"
+        ],
+        [
+          "di belakang",
+          "позаду / за"
+        ],
+        [
+          "di sebelah",
+          "поруч / збоку"
+        ],
+        [
+          "di dalam",
+          "всередині"
+        ],
+        [
+          "di luar",
+          "назовні / зовні"
+        ],
+        [
+          "sekitar",
+          "близько / навколо"
+        ]
+      ]
+    },
+    {
+      "id": "sport",
+      "name": "Спорт & хобі",
+      "items": [
+        [
+          "sepak bola",
+          "футбол"
+        ],
+        [
+          "bulu tangkis",
+          "бадмінтон"
+        ],
+        [
+          "bola basket",
+          "баскетбол"
+        ],
+        [
+          "bola voli",
+          "волейбол"
+        ],
+        [
+          "renang",
+          "плавання"
+        ],
+        [
+          "bersepeda",
+          "кататися на велосипеді"
+        ],
+        [
+          "lari",
+          "біг"
+        ],
+        [
+          "tenis",
+          "теніс"
+        ],
+        [
+          "tenis meja",
+          "настільний теніс"
+        ],
+        [
+          "angkat beban",
+          "важка атлетика"
+        ],
+        [
+          "yoga",
+          "йога"
+        ],
+        [
+          "selancar",
+          "серфінг"
+        ],
+        [
+          "mendaki",
+          "похід / хайкінг"
+        ],
+        [
+          "memancing",
+          "риболовля"
+        ],
+        [
+          "fotografi",
+          "фотографія"
+        ],
+        [
+          "melukis",
+          "малювання"
+        ],
+        [
+          "musik",
+          "музика"
+        ],
+        [
+          "membaca",
+          "читання"
+        ],
+        [
+          "menari",
+          "танці"
+        ],
+        [
+          "berkebun",
+          "садівництво"
+        ]
+      ]
+    },
+    {
+      "id": "clothes",
+      "name": "Одяг",
+      "items": [
+        [
+          "baju",
+          "сорочка / одяг"
+        ],
+        [
+          "kaus",
+          "футболка"
+        ],
+        [
+          "kemeja",
+          "сорочка"
+        ],
+        [
+          "celana",
+          "штани"
+        ],
+        [
+          "rok",
+          "спідниця"
+        ],
+        [
+          "gaun",
+          "сукня"
+        ],
+        [
+          "jaket",
+          "куртка"
+        ],
+        [
+          "mantel",
+          "пальто"
+        ],
+        [
+          "sepatu",
+          "взуття"
+        ],
+        [
+          "sandal",
+          "сандалі"
+        ],
+        [
+          "kaus kaki",
+          "шкарпетки"
+        ],
+        [
+          "topi",
+          "капелюх / кепка"
+        ],
+        [
+          "kacamata",
+          "окуляри"
+        ],
+        [
+          "sarung tangan",
+          "рукавички"
+        ],
+        [
+          "payung",
+          "парасолька"
+        ]
+      ]
+    }
+  ]
+};
+
+    // ======= ЗМІННІ СТАНУ =======
+    const LS = { SRS:'idn_srs_v1', THEME:'idn_theme', FAVS:'idn_favs_v1' };
+    const SRS_INTERVALS = [0,1,3,7,21,60];
+
+    let currentView = 'dict';
+    let selectedTopicIds = new Set(DATA.topics.map(t => t.id));
+
+    // ======= УТИЛІТИ =======
+    const $ = s => document.querySelector(s);
+    const el = (tag, attrs = {}, children = []) => { const n = document.createElement(tag);
+      Object.entries(attrs).forEach(([k,v]) => { if(k==='class') n.className=v; else if(k==='html') n.innerHTML=v;
+        else if(k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k,v); });
+      (Array.isArray(children)?children:[children]).filter(Boolean).forEach(c => n.appendChild(c.nodeType?c:document.createTextNode(c)));
+      return n; };
+    const now = () => Date.now();
+    const days = d => d*24*3600*1000;
+    const keyOf = (topicId, idx) => `${topicId}:${idx}`;
+    const loadJSON = (k,f)=>{try{return JSON.parse(localStorage.getItem(k)) ?? f}catch{return f}};
+    const saveJSON = (k,v)=>localStorage.setItem(k, JSON.stringify(v));
+    function say(text, lang='id-ID'){ if(!('speechSynthesis' in window)) return alert('Ваш браузер не підтримує озвучку.');
+      const u = new SpeechSynthesisUtterance(text); u.lang=lang; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+
+    function allItems(){ const arr=[]; DATA.topics.forEach(t=>t.items.forEach((it,i)=>arr.push({topic:t.id,topicName:t.name,idx:i,idn:it[0],uk:it[1]}))); return arr; }
+    function filteredItems(){ const term=$('#searchInput').value.trim().toLowerCase(); const topic=$('#filterTopic').value;
+      return allItems().filter(it => ((topic==='all'||it.topic===topic) && (term===''||it.idn.toLowerCase().includes(term)||it.uk.toLowerCase().includes(term)))); }
+
+    function updateDueCount(){
+      const srs=loadJSON(LS.SRS,{});
+      const due=Object.values(srs).filter(r=>r.next<=now()).length;
+      $('#dueCount').textContent=due; $('#dueNow').textContent=due;
+      const total = allItems().length;
+      const t = $('#totalCards'); if(t) t.textContent = total;
+      const t2 = $('#totalCards2'); if(t2) t2.textContent = total;
+    }
+
+    function buildNav(){
+      const routes=[['dict','Словник'],['cards','Картки'],['quiz','Вікторина'],['pron','Вимова'],['gram','Граматика'],['numbers','Числівники'],['help','Довідка']];
+      const top=$('#topNav'); const side=$('#sideNav');
+      routes.forEach(([id,label])=>{ const b1=el('button',{class:'nav-btn','aria-current':id===currentView?'page':'false',onclick:()=>go(id)},label);
+        const b2=el('button',{class:'nav-btn',onclick:()=>go(id)},label); top.appendChild(b1); side.appendChild(b2); });
+    }
+    function go(view){ currentView=view; document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden')); document.querySelector('#view-'+view).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b=>b.setAttribute('aria-current','false'));
+      document.querySelectorAll('#topNav .nav-btn').forEach(b=>{ if(b.textContent.trim()===({'dict':'Словник','cards':'Картки','quiz':'Вікторина','pron':'Вимова','gram':'Граматика','numbers':'Числівники','help':'Довідка'})[view]) b.setAttribute('aria-current','page'); }); }
+
+    function buildTopicChecks(){
+      const box=$('#topicChecks'); box.innerHTML='';
+      DATA.topics.forEach(t=>{ const id='chk_'+t.id; const cb=el('input',{type:'checkbox',id,checked:selectedTopicIds.has(t.id),onchange:()=>toggleTopic(t.id,cb.checked)});
+        const label=el('label',{for:id,class:'pill',style:'display:flex;align-items:center;gap:10px'},[cb,el('span',{},t.name),el('span',{class:'badge'},`${t.items.length} сл.`)]); box.appendChild(label); });
+      $('#selectAllBtn').onclick=()=>{ selectedTopicIds=new Set(DATA.topics.map(t=>t.id)); buildTopicChecks(); renderDict(); };
+    }
+    function toggleTopic(id,checked){ if(checked) selectedTopicIds.add(id); else selectedTopicIds.delete(id); }
+
+    function buildSearchControls(){
+      const sel=$('#filterTopic'); sel.innerHTML=''; sel.appendChild(el('option',{value:'all'},'Усі теми'));
+      DATA.topics.forEach(t=>sel.appendChild(el('option',{value:t.id},t.name)));
+      $('#clearSearch').onclick=()=>{$('#searchInput').value=''; sel.value='all'; renderDict(); };
+      $('#searchInput').addEventListener('input',renderDict); sel.addEventListener('change',renderDict);
+    }
+
+    function renderDict(){
+      const list=$('#dictList'); list.innerHTML='';
+      const items=filteredItems();
+      $('#vocabCount').textContent=`${items.length} слів`;
+      const favs=new Set(loadJSON(LS.FAVS,[]));
+      items.forEach(it=>{ const key=keyOf(it.topic,it.idx);
+        const star=el('button',{class:'icon-btn',title:'Додати у вибране',onclick:()=>toggleFav(key)},svgStar(favs.has(key)));
+        const play=el('button',{class:'icon-btn',title:'Озвучити',onclick:()=>say(it.idn)},'▶️');
+        const row=el('div',{class:'row'},[ el('div',{},[el('strong',{},it.idn),' ',el('span',{class:'muted'},`— ${it.uk}`),el('div',{class:'muted'},it.topicName)]), play, star ]);
+        list.appendChild(row); });
+    }
+    function svgStar(filled){ return el('span',{html:`<svg viewBox="0 0 24 24" width="20" height="20" fill="${filled?'currentColor':'none'}" stroke="currentColor" stroke-width="1.6"><path d="M12 17.3l-5.16 3.1 1.41-5.98L3 9.63l6.04-.52L12 3l2.96 6.11 6.04.52-5.25 4.79 1.41 5.98z"/></svg>`}); }
+    function toggleFav(key){ const favs=new Set(loadJSON(LS.FAVS,[])); if(favs.has(key)) favs.delete(key); else favs.add(key); saveJSON(LS.FAVS,[...favs]); renderDict(); }
+
+    // ======= SRS / КАРТКИ =======
+    function srsGet(){ return loadJSON(LS.SRS,{}); } function srsSet(s){ saveJSON(LS.SRS,s); }
+    function dueItemsPool(){ const srs=srsGet(); const pool=[]; DATA.topics.forEach(t=>{ if(!selectedTopicIds.has(t.id)) return;
+      t.items.forEach((it,i)=>{ const key=keyOf(t.id,i); const rec=srs[key]; if(rec && rec.next<=now()) pool.push({key,idn:it[0],uk:it[1]}); }); }); return shuffle(pool); }
+    function newItemsPool(){ const srs=srsGet(); const pool=[]; DATA.topics.forEach(t=>{ if(!selectedTopicIds.has(t.id)) return;
+      t.items.forEach((it,i)=>{ const key=keyOf(t.id,i); if(!srs[key]) pool.push({key,idn:it[0],uk:it[1]}); }); }); return shuffle(pool); }
+    function shuffle(a){ return a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]); }
+    let cardSession=null;
+    function startCards(mode){ const pool=mode==='due'?dueItemsPool():newItemsPool(); cardSession={queue:pool.slice(0,30),idx:0,shown:false,correct:0};
+      if(cardSession.queue.length===0){ $('#cardFront').textContent = mode==='due'?'На сьогодні все! Немає запланованих карток.':'Немає нових карток у вибраних темах.'; $('#cardBack').textContent=''; setCardButtons(false); $('#cardProg').style.width='0%'; return; }
+      setCardButtons(true,true); showCard(); }
+    function setCardButtons(enabled,hideRate=false){ $('#showAnswer').disabled=!enabled; $('#againBtn').disabled=!enabled||hideRate; $('#easyBtn').disabled=!enabled||hideRate; }
+    function showCard(){ const q=cardSession.queue[cardSession.idx]; $('#cardFront').textContent=q.idn; $('#cardBack').textContent=''; cardSession.shown=false; $('#cardProg').style.width=`${(cardSession.idx/cardSession.queue.length)*100}%`; }
+    function revealCard(){ const q=cardSession.queue[cardSession.idx]; $('#cardBack').textContent=q.uk; cardSession.shown=true; $('#againBtn').disabled=false; $('#easyBtn').disabled=false; }
+    function answerCard(easy){ const q=cardSession.queue[cardSession.idx]; const srs=srsGet(); const rec=srs[q.key]||{level:0,next:0};
+      if(easy){ rec.level=Math.min(rec.level+1,SRS_INTERVALS.length-1); rec.next=now()+days(SRS_INTERVALS[rec.level]); cardSession.correct++; }
+      else{ rec.level=0; rec.next=now()+10*60*1000; }
+      srs[q.key]=rec; srsSet(srs); updateDueCount(); nextCard(); }
+    function nextCard(){ cardSession.idx++; if(cardSession.idx>=cardSession.queue.length){ $('#cardFront').textContent=`Готово! Правильно: ${cardSession.correct}/${cardSession.queue.length}`; $('#cardBack').textContent=''; setCardButtons(false); $('#cardProg').style.width='100%'; return; } setCardButtons(true,true); showCard(); }
+
+    // ======= ВІКТОРИНА =======
+    let quiz=null;
+    function startQuiz(){ const pool=allItems().filter(it=>selectedTopicIds.has(it.topic)); const qs=[]; const base=shuffle(pool).slice(0,10);
+      base.forEach(baseIt=>{ const wrongs=shuffle(pool.filter(x=>x.uk!==baseIt.uk)).slice(0,3).map(x=>x.uk); const opts=shuffle([baseIt.uk,...wrongs]); qs.push({q:baseIt.idn,a:baseIt.uk,opts}); }); quiz={qs,idx:0,score:0}; $('#quizMeta').textContent=`${qs.length} запитань`; renderQuiz(); }
+    function renderQuiz(){ const box=$('#quizOptions'); box.innerHTML=''; const q=quiz.qs[quiz.idx]; $('#quizQ').textContent=`«${q.q}» — оберіть переклад:`; q.opts.forEach(opt=>{ const btn=el('button',{class:'btn',onclick:()=>pick(opt)},opt); box.appendChild(btn); }); $('#quizProg').style.width=`${(quiz.idx/quiz.qs.length)*100}%`; }
+    function pick(opt){ const q=quiz.qs[quiz.idx]; if(opt===q.a){ quiz.score++; toast('Вірно!','ok'); } else { toast(`Правильна відповідь: ${q.a}`,'warn'); } quiz.idx++; if(quiz.idx>=quiz.qs.length){ $('#quizQ').textContent=`Результат: ${quiz.score}/${quiz.qs.length}`; $('#quizOptions').innerHTML=''; $('#quizProg').style.width='100%'; } else { renderQuiz(); } }
+
+    function toast(msg,type='ok'){ const t=el('div',{class:'pill',style:`position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:9999;border-color:${type==='ok'?'var(--ok)':type==='warn'?'var(--warn)':'var(--bad)'};`},msg); document.body.appendChild(t); setTimeout(()=>t.remove(),1400); }
+
+    // ======= ЧИСЛІВНИКИ =======
+    function numToIndo(n){ const base=['nol','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan']; if(n<10) return base[n]; if(n===10) return 'sepuluh'; if(n===11) return 'sebelas';
+      if(n<20) return `${base[n-10]} belas`; if(n<100){ const tens=Math.floor(n/10); const rest=n%10; return `${base[tens]} puluh${rest?` ${base[rest]}`:''}`; }
+      if(n<200){ const rest=n-100; return `seratus${rest?` ${numToIndo(rest)}`:''}`; } if(n<1000){ const hundreds=Math.floor(n/100); const rest=n%100; return `${base[hundreds]} ratus${rest?` ${numToIndo(rest)}`:''}`; }
+      if(n<2000){ const rest=n-1000; return `seribu${rest?` ${numToIndo(rest)}`:''}`; } if(n<10000){ const thousands=Math.floor(n/1000); const rest=n%1000; return `${base[thousands]} ribu${rest?` ${numToIndo(rest)}`:''}`; }
+      return String(n); }
+    function newNumber(){ const n=Math.floor(Math.random()*10000); $('#numTarget').value=n; $('#numInput').value=''; $('#numFeedback').textContent=''; }
+    function checkNumber(){ const n=parseInt($('#numTarget').value,10)||0; const ans=normalize($('#numInput').value); const right=normalize(numToIndo(n));
+      if(ans===right){ $('#numFeedback').innerHTML=`✅ Вірно: <b>${numToIndo(n)}</b>`; toast('Супер!','ok'); } else { $('#numFeedback').innerHTML=`❌ Спробуйте ще. Правильно: <b>${numToIndo(n)}</b>`; toast('Спробуйте ще','warn'); } }
+    function normalize(s){ return s.trim().toLowerCase().replace(/\s+/g,' ').replace(/-/g,' '); }
+
+    // ======= ТЕМА =======
+    function loadTheme(){ const t=localStorage.getItem(LS.THEME)||(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'); document.documentElement.setAttribute('data-theme',t);
+      $('#themeIcon').innerHTML = t==='light' ? '<path d="M12 3a1 1 0 011 1v2a1 1 0 01-2 0V4a1 1 0 011-1zm0 14a1 1 0 011 1v2a1 1 0 01-2 0v-2a1 1 0 011-1zm9-5a1 1 0 01-1 1h-2a1 1 0 110-2h2a1 1 0 011 1zM6 12a1 1 0 01-1 1H3a1 1 0 110-2h2a1 1 0 011 1zm11.66 6.66a1 1 0 00-1.41 0l-1.42 1.42a1 1 0 101.41 1.41l1.42-1.41a1 1 0 000-1.42zM7.17 4.93a1 1 0 00-1.41-1.41L4.34 4.93a1 1 0 101.41 1.41L7.17 4.93zM19.07 6.76a1 1 0 010-1.41l1.41-1.42a1 1 0 111.42 1.42l-1.42 1.41a1 1 0 01-1.41 0zM4.93 16.83a1 1 0 000 1.41l1.41 1.42a1 1 0 001.42-1.42l-1.42-1.41a1 1 0 00-1.41 0zM12 8a4 4 0 100 8 4 4 0 000-8z"/>' : '<path d="M21.64 13A9 9 0 1111 2.36 7 7 0 0021.64 13z"/>'; }
+
+    // ======= ІМПОРТ/ЕКСПОРТ =======
+    function exportData(){ const data={srs:srsGet(),favs:loadJSON(LS.FAVS,[]),theme:localStorage.getItem(LS.THEME)||'dark'};
+      const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=el('a',{href:url,download:'indo-progress.json'});
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); }
+    function importData(file){ const reader=new FileReader(); reader.onload=()=>{ try{ const data=JSON.parse(reader.result);
+      if(data.srs) srsSet(data.srs); if(data.favs) saveJSON(LS.FAVS,data.favs); if(data.theme){ localStorage.setItem(LS.THEME,data.theme); loadTheme(); }
+      toast('Дані імпортовано','ok'); updateDueCount(); renderDict(); } catch(e){ alert('Не вдалося імпортувати файл.'); } }; reader.readAsText(file); }
+    function resetAll(){ if(!confirm('Справді скинути прогрес і налаштування?')) return; localStorage.removeItem(LS.SRS); localStorage.removeItem(LS.FAVS); updateDueCount(); renderDict(); toast('Скинуто','warn'); }
+
+    function init(){
+      buildNav(); buildTopicChecks(); buildSearchControls(); renderDict(); updateDueCount(); loadTheme();
+      $('#themeBtn').onclick=()=>{ const cur=document.documentElement.getAttribute('data-theme'); const next=cur==='light'?'dark':'light'; document.documentElement.setAttribute('data-theme',next); localStorage.setItem(LS.THEME,next); loadTheme(); };
+      $('#startDue').onclick=()=>startCards('due'); $('#startNew').onclick=()=>startCards('new'); $('#showAnswer').onclick=revealCard; $('#againBtn').onclick=()=>answerCard(false); $('#easyBtn').onclick=()=>answerCard(true);
+      $('#speakCard').onclick=()=>{ if(!cardSession||!cardSession.queue.length) return; say(cardSession.queue[cardSession.idx].idn); };
+      $('#startQuiz').onclick=startQuiz; $('#speakQuiz').onclick=()=>{ if(!quiz||!quiz.qs.length) return; say(quiz.qs[quiz.idx].q); };
+      $('#exportBtn').onclick=exportData; $('#importFile').addEventListener('change', e=>e.target.files[0]&&importData(e.target.files[0])); $('#resetBtn').onclick=resetAll;
+      $('#numNew').onclick=newNumber; newNumber(); $('#numCheck').onclick=checkNumber; $('#numSpeak').onclick=()=>say(numToIndo(parseInt($('#numTarget').value||'0',10)));
+      window.addEventListener('keydown',(e)=>{ if(e.key==='/'){ e.preventDefault(); $('#searchInput').focus(); } if(e.key.toLowerCase()==='f'){ go('cards'); } if(e.key.toLowerCase()==='g'){ go('quiz'); } if(e.key.toLowerCase()==='t'){ $('#themeBtn').click(); }
+        if(e.key===' ' && currentView==='cards'){ e.preventDefault(); if(!cardSession) return; if(!cardSession.shown) revealCard(); else answerCard(true); } });
+    }
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
